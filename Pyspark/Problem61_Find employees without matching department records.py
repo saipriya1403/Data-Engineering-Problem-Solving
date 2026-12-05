@@ -28,3 +28,12 @@ departments = spark.createDataFrame(
 )
 
 departments.show()
+
+unmatched_employees = employees.join(
+    departments,
+    on="dept_id",
+    how="left_anti"
+)
+
+unmatched_employees.show()
+
