@@ -25,3 +25,18 @@ departments = spark.createDataFrame(
     departments_data,
     ["dept_id", "dept_name"]
 )
+joined_df = employees.join(
+    departments,
+    on="dept_id",
+    how="inner"
+)
+
+joined_df.show()
+
+department_salary = joined_df.groupBy(
+    "dept_name"
+).agg(
+    sum("salary").alias("total_salary")
+)
+
+department_salary.show()
