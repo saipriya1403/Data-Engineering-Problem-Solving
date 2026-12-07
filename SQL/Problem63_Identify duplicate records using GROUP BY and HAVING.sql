@@ -17,3 +17,14 @@ FROM customers
 GROUP BY email
 HAVING COUNT(*) > 1
 ORDER BY occurrence_count DESC;
+
+
+SELECT *
+FROM customers
+WHERE email IN (
+    SELECT email
+    FROM customers
+    GROUP BY email
+    HAVING COUNT(*) > 1
+)
+ORDER BY email, customer_id;
